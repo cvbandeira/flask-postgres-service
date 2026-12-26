@@ -39,7 +39,7 @@ def get_users() -> tuple[Response, Literal[200]]:
         conn = initialize_db_connection(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME)
         users_list: List[Dict[int, str, str]] = []
 
-        cursor: cursor = conn.cursor()
+        cursor = conn.cursor()
 
         cursor.execute("SELECT * FROM users")
 
