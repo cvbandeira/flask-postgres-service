@@ -2,7 +2,7 @@ import os
 from typing import List, Literal, Dict
 from flask import Flask, Response, jsonify
 from psycopg2 import OperationalError, connect
-from psycopg2.extensions import connection, cursor
+from psycopg2.extensions import connection
 
 app = Flask(__name__)
 
