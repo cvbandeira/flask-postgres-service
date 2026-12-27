@@ -1,5 +1,5 @@
 # Give this workflow a readable name in GitHub Actions.
-name: Code validation
+name: Lint validation
 
 # Run linting when code is pushed to or a pull request targets main.
 on:
@@ -34,4 +34,9 @@ jobs:
 
       # Lint the Python code and fail the job if any issues are found.
       - name: Run Ruff
+        run: ruff check .
+
+      # If Ruff fails, attempt to automatically fix the issues.
+      - name: Ruff fix
+        if: steps.Run Ruff.outcome == 'failure'
         run: ruff check . --fix
