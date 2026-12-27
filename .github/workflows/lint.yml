@@ -34,9 +34,10 @@ jobs:
 
       # Lint the Python code and fail the job if any issues are found.
       - name: Run Ruff
+        id: ruff_execution
         run: ruff check .
 
       # If Ruff fails, attempt to automatically fix the issues.
       - name: Ruff fix
-        if: steps.Run Ruff.outcome == 'failure'
+        if: steps.ruff_execution.outcome == 'failure'
         run: ruff check . --fix
